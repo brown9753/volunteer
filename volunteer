@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>온기.zip — 마음이 움직였다면, 한 걸음</title>
+<style>
+:root{
+  --bg:#fff9f6;--paper:#fff;--ink:#493b3b;--muted:#8e7c7c;
+  --line:#f1dddd;--red:#e98282;--red-dark:#c95f67;
+  --red-soft:#fde7e5;--peach:#f9d8c8;--green:#8caa8d;
+  --green-soft:#e9f1e6;--shadow:0 12px 32px rgba(151,93,93,.09);
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  line-height:1.5;
+}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+
+/* Top Navigation */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(255,249,246,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1200px;margin:auto;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:20px;white-space:nowrap}
+.brand-mark{width:32px;height:32px;background:var(--red);border-radius:10px;display:grid;place-items:center;color:white;font-size:17px}
+.navtabs{display:flex;gap:6px;margin-left:8px;flex-wrap:wrap}
+.navtab{
+  border:1px solid var(--line);background:#fff;color:#6f5b5b;
+  padding:7px 13px;border-radius:999px;font-size:13px;font-weight:800;transition:.15s
+}
+.navtab:hover{background:#fff0ee;color:var(--red-dark)}
+.navtab.active{background:var(--red-dark);color:#fff;border-color:var(--red-dark);box-shadow:0 3px 0 #a94750}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#806d6d;flex-wrap:wrap}
+.lv-badge{background:#fff0e6;border:1px solid #f0cfb8;color:#b45c38;padding:5px 11px;border-radius:999px}
+.user-chip{background:#eef7fc;border:1px solid #b8d7e8;color:#2e6b92;padding:5px 11px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+
+.wrap{max-width:1200px;margin:auto;padding:22px 20px 48px}
+.page-section{display:none}
+.page-section.active{display:block;animation:fadeIn .22s ease}
+@keyframes fadeIn{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+/* Generic Panels & Cards */
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
+.panel-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.panel-title h3{margin:0;font-size:16px}
+.tag{font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px;background:#f9eeee;color:#a96a6a;white-space:nowrap}
+.btn{border:0;border-radius:11px;padding:9px 14px;font-weight:800;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn-primary{background:var(--red-dark);color:#fff;box-shadow:0 3px 0 #a94750}
+.btn-soft{background:var(--red-soft);color:#a54f58}
+.btn-green{background:var(--green-soft);color:#466d48}
+.btn-light{background:#fff;color:#725a5a;border:1px solid #ebd1cc}
+.btn-small{padding:5px 10px;font-size:11px;border-radius:8px}
+input,textarea,select{border:1px solid #e6d6d3;background:#fffdfc;border-radius:9px;padding:8px 10px;font-size:12px;color:var(--ink);width:100%;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#69b3e0}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:9px}
+.field label{font-size:11px;font-weight:800;color:#6e5d5d}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+/* =========================================================
+   CYWORLD CLASSIC MINI-HOMEPAGE (Exact Layout Match)
+   ========================================================= */
+.cy-backdrop{
+  background-color:#e5e5e5;
+  background-image:
+    linear-gradient(to right, rgba(160,160,160,0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(160,160,160,0.35) 1px, transparent 1px);
+  background-size:16px 16px;
+  border:2px solid #b5b5b5;
+  border-radius:16px;
+  padding:22px 26px 26px 20px;
+  display:flex;
+  justify-content:center;
+  overflow-x:auto;
+}
+.cy-wrapper{display:flex;align-items:flex-start;width:100%;max-width:1020px}
+.cy-outer{
+  flex:1;min-width:760px;background:#6eb6e0;border:3px solid #3f84ad;
+  border-radius:18px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,.16);position:relative;
+}
+.cy-inner-bg{display:grid;grid-template-columns:215px 1fr;gap:14px;position:relative}
+.cy-rings{
+  position:absolute;left:207px;top:0;bottom:0;width:28px;z-index:20;
+  display:flex;flex-direction:column;justify-content:space-around;pointer-events:none;
+}
+.cy-ring{
+  width:28px;height:11px;
+  background:linear-gradient(180deg,#fff 0%,#b8c0c8 50%,#7f8892 100%);
+  border:1.5px solid #596068;border-radius:999px;box-shadow:0 2px 3px rgba(0,0,0,.25);
+}
+
+/* Left Column */
+.cy-left{display:flex;flex-direction:column;gap:8px}
+.cy-left-top{background:#fff;border:1.5px solid #538db0;border-radius:6px;padding:7px 9px;text-align:center}
+.cy-left-title{font-size:13px;font-weight:900;color:#2e6b92}
+.cy-visitors{font-size:10px;color:#555;margin-top:3px;font-weight:700}
+.cy-visitors .today{color:#e04747}
+.cy-profile-card{
+  background:#fff;border:1.5px solid #538db0;border-radius:10px;
+  padding:12px 10px;display:flex;flex-direction:column;gap:9px;flex:1;min-height:470px;
+}
+.cy-minimi-box{
+  border:1px solid #d5dfe6;background:#f8fbfd;border-radius:4px;
+  height:146px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  cursor:pointer;position:relative;transition:.15s;
+}
+.cy-minimi-box:hover{background:#eef6fb;border-color:#6eb6e0}
+.cy-minimi-hint{
+  position:absolute;bottom:4px;font-size:9px;color:#4f85a8;font-weight:800;
+  background:rgba(255,255,255,.88);padding:1px 6px;border-radius:99px;
+}
+.cy-today-is{
+  border-top:1px dashed #b9cdd9;border-bottom:1px dashed #b9cdd9;
+  padding:5px 4px;font-size:11px;display:flex;align-items:center;gap:4px;color:#2f6c92;font-weight:800;
+}
+.cy-today-is select{border:0;padding:2px;font-size:11px;font-weight:700;color:#333;background:transparent;width:auto;flex:1}
+.cy-bio{font-size:11.5px;color:#444;line-height:1.55;flex:1;white-space:pre-line;padding:2px}
+.cy-owner-box{border-top:1px solid #d5dfe6;padding-top:8px;font-size:11px}
+.cy-owner-name{color:#2f6c92;font-weight:900;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center}
+.cy-surf{width:100%;font-size:11px;padding:4px 6px;border:1px solid #9db7c7;border-radius:3px;background:#fff}
+
+/* Right Main Column */
+.cy-right{display:flex;flex-direction:column;gap:8px;min-width:0}
+.cy-right-top{display:flex;justify-content:space-between;align-items:center;padding:2px 6px 2px 12px;gap:10px}
+.cy-logo-box{background:#fff;border:1.5px solid #538db0;border-radius:8px;padding:4px 16px;display:flex;align-items:center;gap:8px}
+.cy-logo-icon{width:22px;height:22px;border-radius:50%;background:#ff822e;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:900}
+.cy-logo-text{font-weight:900;font-size:16px;color:#666;letter-spacing:-.5px}
+.cy-logo-text span{color:#ff7b24}
+.cy-url{font-size:10.5px;color:#eef7fc;font-weight:700}
+.cy-main-card{
+  background:#fff;border:1.5px solid #538db0;border-radius:10px;
+  padding:12px 14px 14px 18px;flex:1;min-height:470px;display:flex;flex-direction:column;gap:10px;
+}
+.cy-summary-bar{
+  display:grid;grid-template-columns:1.2fr 1fr;gap:10px;
+  border-bottom:1.5px solid #d7e2e8;padding-bottom:8px;font-size:11px;
+}
+.cy-recent-list{display:flex;flex-direction:column;gap:3px}
+.cy-recent-item{display:flex;align-items:center;gap:5px;color:#444;cursor:pointer}
+.cy-recent-item:hover{text-decoration:underline;color:#2f78a8}
+.cy-badge-n{background:#f06060;color:#fff;font-size:9px;font-weight:900;padding:0 4px;border-radius:2px;line-height:1.3}
+.cy-counts-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;border-left:1px solid #e1e8ed;padding-left:10px}
+.cy-count-row{display:flex;justify-content:space-between;font-size:11px;border-bottom:1px dotted #d7e2e8;padding-bottom:1px}
+.cy-count-row b{color:#2f78a8}
+
+/* Right-Side Index Tabs */
+.cy-tabs{display:flex;flex-direction:column;gap:4px;margin-top:68px;margin-left:-3px;z-index:5;flex-shrink:0}
+.cy-tab{
+  width:86px;text-align:left;padding:8px 8px 8px 10px;font-size:11.5px;font-weight:800;
+  color:#fff;background:#2d78a6;border:2px solid #225c82;border-left:none;
+  border-radius:0 9px 9px 0;box-shadow:2px 2px 0 rgba(0,0,0,.1);transition:.12s;
+}
+.cy-tab:hover{background:#3e8ec0;transform:translateX(2px)}
+.cy-tab.active{background:#fff;color:#2e6b92;border-color:#3f84ad;margin-left:-2px;padding-left:12px;width:89px}
+
+/* Isometric Miniroom */
+.iso-stage-wrap{display:flex;flex-direction:column;gap:8px;flex:1}
+.iso-stage{
+  position:relative;height:320px;border:2px solid #538db0;border-radius:6px;overflow:hidden;
+  background:linear-gradient(150deg, #f3e4cf 0% 52%, #e8c49a 52% 66%, #95d3e8 66% 74%, #4aa6cf 74% 100%);
+  cursor:crosshair;user-select:none;
+}
+.iso-deck{
+  position:absolute;top:-30px;left:-40px;width:82%;height:88%;
+  background:repeating-linear-gradient(-26deg,#d49b6a 0px,#d49b6a 18px,#c68d5d 18px,#c68d5d 20px);
+  transform:skewX(-12deg) rotate(-14deg);border-bottom:8px solid #9e6a40;
+  box-shadow:0 8px 14px rgba(0,0,0,.16);pointer-events:none;
+}
+.iso-wall{
+  position:absolute;top:0;left:0;right:0;height:66px;
+  background:linear-gradient(90deg,#d8f0f5 0 22%,#f5e9dc 22% 25%,#d8f0f5 25% 58%,#f5e9dc 58% 61%,#d8f0f5 61% 86%,#e25656 86% 100%);
+  border-bottom:4px solid #b88255;pointer-events:none;
+}
+.iso-wave{position:absolute;right:12px;bottom:14px;font-size:18px;pointer-events:none;opacity:.9}
+.iso-prop{
+  position:absolute;font-size:26px;transform:translate(-50%,-82%);
+  filter:drop-shadow(0 3px 2px rgba(0,0,0,.22));cursor:pointer;z-index:4;transition:transform .12s;
+}
+.iso-prop.big{font-size:48px;z-index:3;filter:drop-shadow(0 5px 4px rgba(0,0,0,.28))}
+.iso-prop:hover{transform:translate(-50%,-90%) scale(1.1)}
+.iso-actor{
+  position:absolute;transform:translate(-50%,-86%);z-index:10;
+  display:flex;flex-direction:column;align-items:center;
+  transition:left .22s ease-out, top .22s ease-out;cursor:pointer;
+}
+.iso-bubble{
+  background:#fff;border:1.5px solid #4f8cb2;border-radius:10px;
+  padding:2px 7px;font-size:10px;font-weight:800;color:#2f5c78;
+  white-space:nowrap;box-shadow:0 2px 4px rgba(0,0,0,.12);
+  margin-bottom:2px;max-width:140px;overflow:hidden;text-overflow:ellipsis;
+}
+.iso-name{font-size:9.5px;font-weight:900;background:rgba(255,255,255,.9);color:#285573;padding:0 5px;border-radius:4px;margin-top:-2px}
+.iso-controls{display:flex;gap:6px;align-items:center;font-size:11px;color:#555;flex-wrap:wrap}
+.iso-chat-bar{display:flex;gap:6px}
+.iso-chat-bar input{flex:1;padding:6px 9px;font-size:11.5px}
+
+/* Cyworld Sub-tab Contents */
+.cy-pane{display:none;flex:1;flex-direction:column;gap:8px;overflow-y:auto;max-height:405px;padding-right:4px}
+.cy-pane.active{display:flex}
+.cy-pane-title{
+  font-size:13px;font-weight:900;color:#2e6b92;border-bottom:2px solid #7ab9e0;
+  padding-bottom:4px;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;
+}
+.cy-card{border:1px solid #d5e2ea;background:#f9fcfe;border-radius:6px;padding:9px 10px;font-size:11.5px}
+.cy-diary-item{border-bottom:1px dashed #c9dce7;padding:8px 0}
+.cy-diary-item:last-child{border:0}
+.cy-diary-img{max-width:100%;max-height:140px;border-radius:6px;margin-top:5px;border:1px solid #d5e2ea}
+.island-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.island-node{border:2px solid #cbe0ec;border-radius:10px;padding:10px 6px;text-align:center;background:#f4fbff;font-size:11px}
+.island-node.unlocked{border-color:#53a3d4;background:#e6f5ff}
+.island-node.current{border-color:#ff8438;background:#fff5ec;box-shadow:0 0 0 2px #ffd3b3}
+.island-node .isl-emoji{font-size:26px;display:block;margin-bottom:3px}
+
+/* Customizer chip grid */
+.opt-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.color-dot{width:11px;height:11px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.18)}
+
+/* Map & Status */
+.map-box{position:relative;height:300px;background:#f4efe6;border:1px solid #e7ddd0;border-radius:16px;overflow:hidden}
+.map-river{position:absolute;right:18%;top:-20px;width:54px;height:130%;background:#c2e2ea;transform:rotate(18deg)}
+.map-pin{
+  position:absolute;background:var(--red-dark);color:#fff;border:2px solid #fff;
+  padding:4px 9px;border-radius:999px;font-size:11px;font-weight:800;
+  box-shadow:0 4px 10px rgba(0,0,0,.16);transform:translate(-50%,-50%);
+}
+.map-pin.active{background:#2d78a6;transform:translate(-50%,-50%) scale(1.1)}
+.progress{height:10px;background:#f2e5e2;border-radius:999px;overflow:hidden;margin:6px 0}
+.progress > i{display:block;height:100%;background:linear-gradient(90deg,#e98282,#f3b2a3)}
+
+/* News Cards */
+.news-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.news-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.news-card img{width:100%;height:170px;object-fit:cover;background:#f5ece9}
+.news-card-body{padding:14px;display:flex;flex-direction:column;gap:6px}
+.news-card-body h4{margin:0;font-size:14px}
+.news-card-body p{margin:0;font-size:12px;color:#6f5f5f}
+
+/* Auth Modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(40,25,25,.5);z-index:120;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-backdrop.show{display:flex}
+.modal{background:#fff;border-radius:18px;max-width:380px;width:100%;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.22)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.modal-head h3{margin:0;font-size:16px}
+.close-btn{border:0;background:#f3e6e4;width:28px;height:28px;border-radius:8px;font-weight:900;color:#7a5a5a}
+.auth-tabs{display:flex;gap:6px;margin-bottom:12px}
+.auth-tabs button{flex:1}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;pointer-events:none;
+  background:#423333;color:#fff;padding:10px 16px;border-radius:12px;font-size:12px;font-weight:700;
+  transition:.22s;z-index:150;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:900px){
+  .grid-2,.grid-3,.news-grid{grid-template-columns:1fr}
+  .cy-backdrop{justify-content:flex-start}
+}
+/* Daum Cafe Search */
+.cafe-search-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.cafe-search-bar input{flex:1;min-width:200px}
+.cafe-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.cafe-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.cafe-card{
+  border:1px solid var(--line);border-radius:16px;background:#fff;
+  padding:14px;display:flex;gap:12px;align-items:flex-start;transition:.15s;
+}
+.cafe-card:hover{border-color:var(--red);transform:translateY(-2px);box-shadow:var(--shadow)}
+.cafe-thumb{
+  width:84px;height:84px;border-radius:12px;object-fit:cover;
+  background:#f7ece8;flex-shrink:0;display:grid;place-items:center;font-size:26px;
+}
+.cafe-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.cafe-meta{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.cafe-name{font-weight:800;color:var(--red-dark);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cafe-title{margin:0;font-size:14px;font-weight:800;line-height:1.35;color:var(--ink)}
+.cafe-desc{
+  margin:0;font-size:12px;color:#6f5f5f;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+@media(max-width:900px){.cafe-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <nav class="nav">
+    <a class="brand" href="#" onclick="switchPage('home');return false;">
+      <span class="brand-mark">♥</span>온기.zip
+    </a>
+   <div class="navtabs">
+  <button class="navtab active" data-page="home">홈·소식</button>
+  <button class="navtab" data-page="map">지도·안내</button>
+  <button class="navtab" data-page="status">봉사 현황</button>
+  <button class="navtab" data-page="cafe">카페 봉사 검색</button> <!-- 이 줄 추가 -->
+  <button class="navtab" data-page="minihome">내 미니홈피</button>
+  <button class="navtab" data-page="support">후원 안내</button>
+</div>
+    <div class="nav-right">
+      <span class="lv-badge" id="topLevelBadge">LV.1 온기 씨앗</span>
+      <span id="authArea"></span>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. 홈·소식 -->
+  <section id="page-home" class="page-section active">
+    <div class="panel" style="background:linear-gradient(115deg,#fde3df,#fff2e8 55%,#fbe8d7);border-color:#f2cfc8">
+      <span class="tag" style="background:#fff;color:#b8585f">따뜻한 연말 · 참여형 봉사 커뮤니티</span>
+      <h1 style="margin:10px 0 6px;font-size:28px;letter-spacing:-1px">마음이 움직였다면, <span style="color:#c95f67">이제 한 걸음.</span></h1>
+      <p style="margin:0 0 14px;font-size:13.5px;color:#6f5b5a">로그인하고 싸이월드 감성의 <b>내 미니홈피</b>에서 가입된 일촌을 찾아 초대하고, 성별·헤어·코트·하의·대형 가구까지 나만의 공간을 꾸며 보세요.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="switchPage('minihome')">내 미니홈피 열기 ↗</button>
+        <button class="btn btn-light" onclick="openAuthModal('login')">로그인 / 회원가입</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <h3>📰 도움이 필요한 지역 소식 · 인터뷰 · 동영상</h3>
+        <span class="tag" id="adminStatusTag">일반 열람 모드</span>
+      </div>
+
+      <div id="adminLoginBox" style="background:#fff7f5;border:1px dashed #e6bcb6;border-radius:12px;padding:12px;margin-bottom:14px">
+        <div style="font-size:12px;font-weight:800;color:#9d4d54;margin-bottom:8px">🔒 관리자 전용 업로드 (테스트 ID: <code>admin</code> / PW: <code>1234</code>)</div>
+        <form id="adminLoginForm" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <input id="adminId" placeholder="관리자 아이디" style="width:150px" required>
+          <input id="adminPw" type="password" placeholder="비밀번호" style="width:150px" required>
+          <button class="btn btn-soft btn-small" type="submit">관리자 로그인</button>
+        </form>
+      </div>
+
+      <div id="adminUploadBox" style="display:none;background:#f4faff;border:1.5px solid #8bc2e6;border-radius:12px;padding:14px;margin-bottom:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <b style="font-size:13px;color:#276b96">✅ 관리자 인증 완료 — 뉴스 기사·인터뷰·동영상 등록</b>
+          <button class="btn btn-light btn-small" onclick="logoutAdmin()">로그아웃</button>
+        </div>
+        <form id="newsForm" class="grid-2">
+          <div class="field"><label>제목</label><input id="newsTitle" placeholder="예: 성북구 정릉동 겨울나기 현장 인터뷰" required></div>
+          <div class="field"><label>유형</label>
+            <select id="newsType">
+              <option value="뉴스 기사">뉴스 기사</option>
+              <option value="봉사자 인터뷰">봉사자 인터뷰</option>
+              <option value="주민 인터뷰">주민 인터뷰</option>
+              <option value="현장 동영상">현장 동영상</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column:1/-1"><label>내용</label><textarea id="newsContent" rows="2" placeholder="도움이 필요한 현장 이야기나 인터뷰를 입력하세요" required></textarea></div>
+          <div class="field"><label>사진 URL 또는 동영상 링크 (선택)</label><input id="newsLink" placeholder="https://..."></div>
+          <div class="field"><label>현장 사진 파일 (선택)</label><input id="newsFile" type="file" accept="image/*"></div>
+          <div style="grid-column:1/-1"><button class="btn btn-primary btn-small" type="submit">소식 게시하기 (+1등급 업)</button></div>
+        </form>
+      </div>
+
+      <div id="newsList" class="news-grid"></div>
+    </div>
+  </section>
+
+  <!-- 2. 지도·안내 -->
+  <section id="page-map" class="page-section">
+    <div class="panel">
+      <div class="panel-title"><h3>🗺️ 서울 도움이 필요한 지역 지도 & 교통 안내</h3><span class="tag">서울권 중심</span></div>
+      <div class="grid-2">
+        <div class="map-box" id="seoulMap">
+          <div class="map-river"></div>
+          <button class="map-pin active" style="top:30%;left:38%" data-idx="0">성북구 정릉동</button>
+          <button class="map-pin" style="top:22%;left:62%" data-idx="1">노원구 상계동</button>
+          <button class="map-pin" style="top:44%;left:26%" data-idx="2">은평구 응암동</button>
+          <button class="map-pin" style="top:54%;left:48%" data-idx="3">종로구 돈의동</button>
+          <button class="map-pin" style="top:74%;left:60%" data-idx="4">강남구 구룡마을</button>
+          <button class="map-pin" style="top:66%;left:30%" data-idx="5">영등포 쪽방촌</button>
+        </div>
+        <div id="mapDetailBox" style="background:#fffaf8;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 봉사 현황 -->
+  <section id="page-status" class="page-section">
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-title"><h3>📊 서울권 봉사 현황 & 참여 인증</h3><span class="tag">실제 참여 +2등급</span></div>
+        <div style="display:flex;flex-direction:column;gap:12px" id="statusOrgList"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title"><h3>🔔 다음 활동 알림 & 참여 보상</h3><span class="tag">내 기록 연동</span></div>
+        <div class="cy-card" style="margin-bottom:10px">
+          <b>연탄 나눔 & 방한 물품 포장</b><br>
+          <span style="color:#777">12월 22일(화) 오전 10:00 · 노원구 상계동 주민센터 앞</span>
+          <div style="margin-top:8px;display:flex;gap:6px">
+            <button class="btn btn-primary btn-small" onclick="completeVolunteer('노원구 연탄 나눔')">봉사 참여 완료 (+2등급)</button>
+            <button class="btn btn-soft btn-small" onclick="showToast('다음 활동 알림을 설정했어요!')">알림 받기</button>
+          </div>
+        </div>
+        <div class="cy-card">
+          <b>성북구 정릉동 어르신 안부 도시락 배달</b><br>
+          <span style="color:#777">12월 26일(토) 오후 2:00 · 정릉종합사회복지관</span>
+          <div style="margin-top:8px;display:flex;gap:6px">
+            <button class="btn btn-green btn-small" onclick="completeVolunteer('정릉동 도시락 배달')">봉사 참여 완료 (+2등급)</button>
+            <button class="btn btn-soft btn-small" onclick="showToast('다음 활동 알림을 설정했어요!')">알림 받기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 내 미니홈피 -->
+  <section id="page-minihome" class="page-section">
+    <div class="cy-backdrop">
+      <div class="cy-wrapper">
+        <div class="cy-outer">
+          <div class="cy-inner-bg">
+            <div class="cy-rings">
+              <div class="cy-ring"></div><div class="cy-ring"></div><div class="cy-ring"></div><div class="cy-ring"></div>
+            </div>
+
+            <!-- Left Column -->
+            <div class="cy-left">
+              <div class="cy-left-top">
+                <div class="cy-left-title" id="cyOwnerTitle">온기님님의 미니홈피</div>
+                <div class="cy-visitors">TODAY <span class="today">221</span> | TOTAL <span>3749</span></div>
+              </div>
+              <div class="cy-profile-card">
+                <div class="cy-minimi-box" onclick="selectCyTab('char')" title="클릭해서 캐릭터 꾸미기">
+                  <svg id="cyProfileAvatar" width="88" height="112" viewBox="0 0 16 22" style="image-rendering:pixelated"></svg>
+                  <span class="cy-minimi-hint">클릭해 캐릭터 꾸미기</span>
+                </div>
+                <div class="cy-today-is">
+                  <span>TODAY IS...</span>
+                  <select id="cyMood">
+                    <option>💡 파이팅!</option>
+                    <option>🔥 연탄 나눔</option>
+                    <option>♥ 따뜻함</option>
+                    <option>🎄 연말 온기</option>
+                  </select>
+                </div>
+                <div class="cy-bio" id="cyBio"></div>
+                <div class="cy-owner-box">
+                  <div class="cy-owner-name">
+                    <span>홈주인 <span style="color:#444" id="cyOwnerName">나</span></span>
+                    <span class="tag" id="cyLevelMini" style="padding:1px 6px;font-size:9.5px">LV.1</span>
+                  </div>
+                  <select class="cy-surf" id="cySurfSelect" onchange="surfFriend(this.value)">
+                    <option value="">★ 일촌 파도타기</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Main Column -->
+            <div class="cy-right">
+              <div class="cy-right-top">
+                <div class="cy-logo-box">
+                  <div class="cy-logo-icon">♥</div>
+                  <div class="cy-logo-text">온기<span>.zip</span></div>
+                </div>
+                <div class="cy-url" id="cyUrlText">http://ongi.zip/myroom</div>
+              </div>
+
+              <div class="cy-main-card">
+                <div class="cy-summary-bar">
+                  <div class="cy-recent-list">
+                    <div class="cy-recent-item" onclick="selectCyTab('diary')">· 봉사 일기 (<span id="diaryProgShort">0/3</span> 작성 시 +1등급) <span class="cy-badge-n">N</span></div>
+                    <div class="cy-recent-item" onclick="selectCyTab('friend')">· 가입자 목록에서 일촌 신청하기...</div>
+                  </div>
+                  <div class="cy-counts-grid">
+                    <div class="cy-count-row"><span>봉사일기</span><b id="cntDiary">1</b></div>
+                    <div class="cy-count-row"><span>내 등급</span><b id="cntLevel">LV.1</b></div>
+                    <div class="cy-count-row"><span>일촌수</span><b id="cntFriend">2</b></div>
+                    <div class="cy-count-row"><span>소품수</span><b id="cntProp">6</b></div>
+                  </div>
+                </div>
+
+                <!-- Tab 1: Home (Isometric Room) -->
+                <div class="cy-pane active" id="cy-pane-home">
+                  <div class="iso-stage-wrap">
+                    <div class="iso-stage" id="isoStage" onclick="moveMyActorByClick(event)">
+                      <div class="iso-wall"></div>
+                      <div class="iso-deck"></div>
+                      <div class="iso-wave">🌊 🦀</div>
+                      <div id="isoPropsLayer"></div>
+                      <div id="isoActorsLayer"></div>
+                    </div>
+                    <div class="iso-controls">
+                      <span>💡 <b>바닥 클릭</b> / <b>방향키(WASD)</b>로 이동 · 소품 클릭 시 삭제</span>
+                      <button class="btn btn-light btn-small" onclick="selectCyTab('decor')">방 꾸미기</button>
+                      <button class="btn btn-light btn-small" onclick="selectCyTab('friend')">일촌 초대</button>
+                    </div>
+                    <form class="iso-chat-bar" onsubmit="sendIsoChat(event)">
+                      <input id="isoChatInput" placeholder="미니룸에서 일촌들에게 말을 걸어보세요!">
+                      <button class="btn btn-primary btn-small" type="submit">말하기</button>
+                    </form>
+                  </div>
+                </div>
+
+                <!-- Tab 2: 캐릭터 커스터마이징 (대폭 확장) -->
+                <div class="cy-pane" id="cy-pane-char">
+                  <div class="cy-pane-title"><span>🧍 캐릭터 꾸미기 (성별·헤어·의상·하의·얼굴색·액세서리)</span></div>
+                  <div class="cy-card"><b>성별 설정</b><div class="opt-row" id="optGender"></div></div>
+                  <div class="cy-card"><b>얼굴(피부) 색상</b><div class="opt-row" id="optSkin"></div></div>
+                  <div class="cy-card"><b>헤어 스타일 (6종)</b><div class="opt-row" id="optHair"></div></div>
+                  <div class="cy-card"><b>머리 색상</b><div class="opt-row" id="optHairColor"></div></div>
+                  <div class="cy-card"><b>상의 / 연말 의상</b><div class="opt-row" id="optOutfit"></div></div>
+                  <div class="cy-card"><b>하의 (바지 · 치마)</b><div class="opt-row" id="optBottom"></div></div>
+                  <div class="cy-card"><b>액세서리</b><div class="opt-row" id="optAcc"></div></div>
+                </div>
+
+                <!-- Tab 3: 봉사 일기장 (3개당 +1등급) -->
+                <div class="cy-pane" id="cy-pane-diary">
+                  <div class="cy-pane-title">
+                    <span>📔 봉사 기록 일기장</span>
+                    <span style="font-size:10.5px;color:#2e6b92" id="diaryProgBadge">다음 등급까지 0/3개</span>
+                  </div>
+                  <div class="progress" style="margin:0 0 4px"><i id="diaryProgBar" style="width:0%"></i></div>
+                  <form id="diaryForm" class="cy-card" style="display:flex;flex-direction:column;gap:6px">
+                    <input id="diaryTitle" placeholder="일기 제목 (예: 연탄 나눔 후기)" required>
+                    <textarea id="diaryBody" rows="2" placeholder="오늘의 봉사 활동이나 취미, 느낌을 기록해보세요. (3개마다 +1등급!)" required></textarea>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+                      <input id="diaryPhoto" type="file" accept="image/*" style="width:auto;font-size:10px;padding:3px">
+                      <button class="btn btn-primary btn-small" type="submit">일기 저장</button>
+                    </div>
+                  </form>
+                  <div id="diaryList"></div>
+                </div>
+
+                <!-- Tab 4: 일촌 신청 & 초대 (가입자 목록) -->
+                <div class="cy-pane" id="cy-pane-friend">
+                  <div class="cy-pane-title"><span>🤝 가입자 목록 & 일촌 신청·초대</span><span style="font-size:10px;color:#666" id="friendAuthHint"></span></div>
+                  <input id="memberSearch" placeholder="가입자 닉네임 검색..." oninput="renderMembers()" style="margin-bottom:4px">
+                  <div id="memberList" style="display:flex;flex-direction:column;gap:6px"></div>
+                </div>
+
+                <!-- Tab 5: 나의 봉사 현황 -->
+                <div class="cy-pane" id="cy-pane-status">
+                  <div class="cy-pane-title"><span>🏅 지금 나의 봉사 현황</span></div>
+                  <div class="grid-2" style="gap:8px">
+                    <div class="cy-card"><b>현재 등급</b><div style="font-size:20px;font-weight:900;color:#2e6b92" id="stLv">LV.1</div></div>
+                    <div class="cy-card"><b>누적 봉사 참여</b><div style="font-size:20px;font-weight:900;color:#c95f67" id="stVol">1회</div></div>
+                  </div>
+                  <div class="cy-card">
+                    <b>최근 참여 기록</b>
+                    <div id="stLogList" style="margin-top:6px;display:flex;flex-direction:column;gap:4px"></div>
+                  </div>
+                </div>
+
+                <!-- Tab 6: 방·거리 꾸미기 (대형 오브젝트 포함) -->
+                <div class="cy-pane" id="cy-pane-decor">
+                  <div class="cy-pane-title"><span>🏡 방·테라스 꾸미기 (대형 오브젝트 & 소품)</span></div>
+                  <div class="cy-card">
+                    <b>🎄 대형 오브젝트 (공간 분위기를 크게 바꿔요!)</b>
+                    <div class="opt-row" id="bigDecorPalette"></div>
+                  </div>
+                  <div class="cy-card">
+                    <b>☕ 아기자기한 작은 소품</b>
+                    <div class="opt-row" id="smallDecorPalette"></div>
+                  </div>
+                  <div class="cy-card" style="display:flex;justify-content:space-between;align-items:center">
+                    <span style="font-size:11px;color:#555">배치한 오브젝트는 미니룸에서 클릭해 바로 삭제할 수 있어요.</span>
+                    <button class="btn btn-light btn-small" onclick="clearProps()">모두 지우기</button>
+                  </div>
+                </div>
+
+                <!-- Tab 7: 성장 섬 -->
+                <div class="cy-pane" id="cy-pane-island">
+                  <div class="cy-pane-title"><span>🏝️ 레벨업 성장 섬 맵</span><span style="font-size:10.5px;color:#666" id="islCurText">현재 LV.1</span></div>
+                  <div class="island-grid" id="islandGrid"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE INDEX TABS -->
+        <div class="cy-tabs">
+          <button class="cy-tab active" data-cytab="home">Home</button>
+          <button class="cy-tab" data-cytab="char">캐릭터</button>
+          <button class="cy-tab" data-cytab="diary">봉사일기</button>
+          <button class="cy-tab" data-cytab="friend">일촌·초대</button>
+          <button class="cy-tab" data-cytab="status">봉사현황</button> 
+<button class="navtab" data-page="cafe">카페 봉사 검색</button>
+          <button class="cy-tab" data-cytab="decor">방꾸미기</button>
+          <button class="cy-tab" data-cytab="island">성장 섬</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 후원 안내 -->
+  <section id="page-support" class="page-section">
+    <div class="panel">
+      <div class="panel-title"><h3>💌 직접 참여가 어려울 때, 후원 경로 안내</h3><span class="tag">공식 기관 연결</span></div>
+      <div class="grid-3">
+        <div class="cy-card"><b>서울시자원봉사센터</b><p style="color:#666;margin:6px 0">서울 25개 자치구 봉사·나눔 공식 안내</p><a class="btn btn-soft btn-small" href="https://volunteer.seoul.go.kr/" target="_blank">바로가기 ↗</a></div>
+        <div class="cy-card"><b>1365 자원봉사포털</b><p style="color:#666;margin:6px 0">지역·분야별 공식 봉사 신청 및 실적 조회</p><a class="btn btn-soft btn-small" href="https://www.1365.go.kr/" target="_blank">바로가기 ↗</a></div>
+        <div class="cy-card"><b>사회복지공동모금회</b><p style="color:#666;margin:6px 0">겨울나기·취약계층 공식 기부처 확인</p><a class="btn btn-soft btn-small" href="https://chest.or.kr/" target="_blank">바로가기 ↗</a></div>
+      </div>
+    </div>
+  </section>
+<!-- 6. 다음 카페 봉사 검색 -->
+  <section id="page-cafe" class="page-section">
+    <div class="panel">
+      <div class="panel-title">
+        <h3>☕ 다음 카페 봉사 모집 실시간 검색</h3>
+        <span class="tag">Daum 카페 API 연동</span>
+      </div>
+
+      <form id="cafeSearchForm" class="cafe-search-bar">
+        <input id="cafeQuery" value="봉사 모집" placeholder="예: 유기견 봉사, 연탄 봉사, 주말 봉사..." required>
+        <select id="cafeSort" style="width:120px">
+          <option value="recency">최신순</option>
+          <option value="accuracy">정확도순</option>
+        </select>
+        <button class="btn btn-primary" type="submit" style="white-space:nowrap">검색하기</button>
+      </form>
+
+      <div class="cafe-chips">
+        <button type="button" class="btn btn-light btn-small" onclick="quickCafeSearch('유기견 봉사 모집')">🐶 유기견 봉사</button>
+        <button type="button" class="btn btn-light btn-small" onclick="quickCafeSearch('연탄 봉사 모집')">🔥 연탄 봉사</button>
+        <button type="button" class="btn btn-light btn-small" onclick="quickCafeSearch('도시락 배달 봉사')">🍱 도시락 배달</button>
+        <button type="button" class="btn btn-light btn-small" onclick="quickCafeSearch('서울 주말 봉사')">📍 서울 주말 봉사</button>
+        <button type="button" class="btn btn-light btn-small" onclick="quickCafeSearch('플로깅 봉사 모집')">🌿 플로깅</button>
+      </div>
+
+      <div id="cafeStatus" style="font-size:12px;color:var(--muted);margin:10px 0"></div>
+      <div id="cafeResults" class="cafe-grid"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Auth Modal (회원가입 / 로그인) -->
+<div class="modal-backdrop" id="authModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="authModalTitle">로그인</h3>
+      <button class="close-btn" onclick="closeAuthModal()">×</button>
+    </div>
+    <div class="auth-tabs">
+      <button class="btn btn-primary btn-small" id="tabLoginBtn" onclick="setAuthMode('login')">로그인</button>
+      <button class="btn btn-light btn-small" id="tabSignupBtn" onclick="setAuthMode('signup')">회원가입</button>
+    </div>
+    <form id="authForm">
+      <div class="field"><label>아이디</label><input id="authId" placeholder="아이디 입력 (예: ongi)" required></div>
+      <div class="field" id="authNickField" style="display:none"><label>닉네임</label><input id="authNick" placeholder="미니홈피에 표시될 닉네임"></div>
+      <div class="field"><label>비밀번호</label><input id="authPw" type="password" placeholder="비밀번호 입력" required></div>
+      <button class="btn btn-primary" style="width:100%;margin-top:6px" type="submit" id="authSubmitBtn">로그인</button>
+    </form>
+    <p style="font-size:11px;color:#888;margin:10px 0 0">※ 테스트 계정: <code>ongi</code> / <code>1234</code> 또는 새로 회원가입하세요.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY = 'ongi_zip_ultra_final_v1';
+const defaultState = {
+  currentUserId: 'ongi',
+  users: [
+    { id:'ongi', pw:'1234', nick:'온기님', intro:'따뜻한 연말을 함께 만들어요!', hair:'short', hairColor:'#3a2d2d', skin:'#f2c7a5', outfit:'#b83e3e', bottom:'#3a5678', acc:'santa' },
+    { id:'minsu', pw:'1234', nick:'따뜻한민수', intro:'주말마다 연탄 나눔 중입니다.', hair:'dandy', hairColor:'#2e2b36', skin:'#e8b896', outfit:'#5a738f', bottom:'#2e3440', acc:'scarf' },
+    { id:'yeontan', pw:'1234', nick:'연탄지킴이', intro:'노원구 봉사 크루 리더!', hair:'short', hairColor:'#6e4332', skin:'#f2c7a5', outfit:'#7ca67b', bottom:'#5c5046', acc:'hat' },
+    { id:'seoyeon', pw:'1234', nick:'별빛서연', intro:'도시락 배달과 책 읽기 봉사', hair:'long', hairColor:'#4a3228', skin:'#f7dcc6', outfit:'#c89d6c', bottom:'#c48a8a', acc:'ribbon' },
+    { id:'choco', pw:'1234', nick:'초코라떼', intro:'작은 온기가 세상을 바꿔요', hair:'twin', hairColor:'#7c4c38', skin:'#f2c7a5', outfit:'#f0ece6', bottom:'#3a5678', acc:'earmuff' },
+    { id:'sky', pw:'1234', nick:'겨울하늘', intro:'서울 곳곳 봉사 기록 중 ❄️', hair:'ponytail', hairColor:'#252936', skin:'#d9a27e', outfit:'#33445c', bottom:'#2e3440', acc:'glasses' }
+  ],
+  level: 1,
+  volCount: 1,
+  diaryCountSinceLv: 0,
+  admin: false,
+  mood: '🎄 연말 온기',
+  avatar: {
+    gender: 'unisex',
+    hair: 'short',
+    hairColor: '#3a2d2d',
+    skin: '#f2c7a5',
+    outfit: '#b83e3e',
+    bottom: '#3a5678',
+    bottomType: 'pants',
+    acc: 'santa'
+  },
+  myPos: { x: 46, y: 68 },
+  myBubble: '함께 봉사해요!',
+  friends: [
+    { userId:'minsu', invited:true, x:26, y:56, bubble:'피아노 치는 중♪' },
+    { userId:'yeontan', invited:true, x:66, y:60, bubble:'트리 정말 예쁘다!' }
+  ],
+  props: [
+    { id: 1, icon: '🎄', name:'대형 트리', big:true, x: 72, y: 40 },
+    { id: 2, icon: '🎹', name:'그랜드 피아노', big:true, x: 34, y: 40 },
+    { id: 3, icon: '🔥', name:'벽난로', big:true, x: 16, y: 40 },
+    { id: 4, icon: '🍽️', name:'원목 4인 식탁', big:true, x: 26, y: 76 },
+    { id: 5, icon: '🎂', name:'케이크', big:false, x: 56, y: 46 },
+    { id: 6, icon: '🐕', name:'강아지', big:false, x: 40, y: 82 }
+  ],
+  diaries: [
+    { title: '첫 연탄 나눔 봉사 다녀왔어요', body: '추운 날씨였지만 일촌들과 함께 웃으며 나르니 마음이 정말 따뜻해졌습니다.', date: '12월 18일', photo: '' }
+  ],
+  logs: [
+    { text: '온기.zip 가입 및 첫 활동 환영', date: '12월 18일' }
+  ],
+  news: [
+    { type: '봉사자 인터뷰', title: '“한 장의 연탄보다 따뜻한 건 함께 걷는 마음이었어요”', content: '노원구 상계동 연탄 나눔에 참여한 대학생 봉사자 김OO님의 생생한 후기입니다.', link: '', image: '' },
+    { type: '뉴스 기사', title: '겨울철 성북구·종로구 취약계층 방한 물품 지원 확대 필요', content: '지역 봉사 단체들이 연말을 맞아 추가 방한 키트와 안부 확인 인력을 모집하고 있습니다.', link: 'https://volunteer.seoul.go.kr/', image: '' }
+  ]
+};
+
+let state = load();
+function load(){
+  try{
+    const s = JSON.parse(localStorage.getItem(KEY) || '{}');
+    return { ...defaultState, ...s, avatar: { ...defaultState.avatar, ...(s.avatar||{}) } };
+  } catch(e){ return structuredClone(defaultState); }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._tt); window._tt = setTimeout(()=>t.classList.remove('show'), 2300);
+}
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function currentUser(){ return state.users.find(u=>u.id===state.currentUserId) || null; }
+function levelTitle(lv){
+  if(lv>=10) return '온기 대장';
+  if(lv>=7) return '희망의 별';
+  if(lv>=5) return '따뜻한 이웃';
+  if(lv>=3) return '동네 친구';
+  return '온기 씨앗';
+}
+
+/* Auth Modal */
+let authMode = 'login';
+function openAuthModal(mode='login'){
+  setAuthMode(mode);
+  document.getElementById('authModal').classList.add('show');
+}
+function closeAuthModal(){ document.getElementById('authModal').classList.remove('show'); }
+function setAuthMode(mode){
+  authMode = mode;
+  const isUp = mode==='signup';
+  document.getElementById('authModalTitle').textContent = isUp ? '회원가입' : '로그인';
+  document.getElementById('authSubmitBtn').textContent = isUp ? '가입하고 로그인' : '로그인';
+  document.getElementById('authNickField').style.display = isUp ? 'flex' : 'none';
+  document.getElementById('tabLoginBtn').className = 'btn btn-small ' + (isUp?'btn-light':'btn-primary');
+  document.getElementById('tabSignupBtn').className = 'btn btn-small ' + (isUp?'btn-primary':'btn-light');
+}
+document.getElementById('authForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const id = document.getElementById('authId').value.trim();
+  const pw = document.getElementById('authPw').value.trim();
+  const nick = document.getElementById('authNick').value.trim() || id;
+  if(authMode==='signup'){
+    if(state.users.some(u=>u.id===id)){ showToast('이미 존재하는 아이디입니다.'); return; }
+    state.users.push({ id, pw, nick, intro:'안녕하세요! 반가워요.', hair:'short', hairColor:'#3a2d2d', skin:'#f2c7a5', outfit:'#b83e3e', bottom:'#3a5678', acc:'none' });
+    state.currentUserId = id;
+    save(); closeAuthModal(); renderAll();
+    showToast(`${nick}님, 가입과 로그인을 환영합니다!`);
+  } else {
+    const u = state.users.find(x=>x.id===id && x.pw===pw);
+    if(!u){ showToast('아이디 또는 비밀번호가 맞지 않습니다.'); return; }
+    state.currentUserId = u.id;
+    save(); closeAuthModal(); renderAll();
+    showToast(`${u.nick}님, 로그인되었습니다!`);
+  }
+});
+function logoutUser(){
+  state.currentUserId = null;
+  save(); renderAll();
+  showToast('로그아웃되었습니다.');
+}
+
+/* Main Page & Cyworld Tabs */
+document.querySelectorAll('.navtab').forEach(btn=>btn.addEventListener('click',()=>switchPage(btn.dataset.page)));
+function switchPage(page){
+  document.querySelectorAll('.navtab').forEach(b=>b.classList.toggle('active', b.dataset.page===page));
+  document.querySelectorAll('.page-section').forEach(s=>s.classList.toggle('active', s.id==='page-'+page));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.querySelectorAll('.cy-tab').forEach(btn=>btn.addEventListener('click',()=>selectCyTab(btn.dataset.cytab)));
+function selectCyTab(tab){
+  document.querySelectorAll('.cy-tab').forEach(b=>b.classList.toggle('active', b.dataset.cytab===tab));
+  document.querySelectorAll('.cy-pane').forEach(p=>p.classList.toggle('active', p.id==='cy-pane-'+tab));
+}
+
+/* Extended Pixel Avatar SVG */
+function buildAvatarSVG(cfg){
+  const { hair='short', hairColor='#3a2d2d', skin='#f2c7a5', outfit='#b83e3e', bottom='#3a5678', bottomType='pants', acc='none' } = cfg;
+  const r = (x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+  let s = '';
+  // Hair back for long styles
+  if(hair==='long') s += r(3,5,2,10,hairColor)+r(11,5,2,10,hairColor);
+  if(hair==='twin') s += r(2,5,2,7,hairColor)+r(12,5,2,7,hairColor);
+  if(hair==='ponytail') s += r(11,4,3,3,hairColor)+r(12,7,2,4,hairColor);
+
+  // Legs / Shoes
+  if(bottomType==='skirt'){
+    s += r(4,15,8,2,bottom)+r(5,17,2,2,skin)+r(9,17,2,2,skin);
+  } else {
+    s += r(4,15,8,1,bottom)+r(5,16,2,3,bottom)+r(9,16,2,3,bottom);
+  }
+  s += r(4,19,3,1,'#2c2f36')+r(9,19,3,1,'#2c2f36');
+
+  // Top / Coat
+  s += r(3,10,10,5,outfit)+r(2,11,2,4,skin)+r(12,11,2,4,skin);
+  // Head & Neck
+  s += r(7,9,2,2,skin)+r(5,4,6,5,skin)+r(4,6,1,2,skin)+r(11,6,1,2,skin);
+
+  // Hair Front (6 styles)
+  if(hair==='short')    s += r(4,3,8,3,hairColor)+r(4,5,2,2,hairColor)+r(10,5,2,2,hairColor);
+  if(hair==='wave')     s += r(4,3,8,3,hairColor)+r(3,5,3,5,hairColor)+r(10,5,3,5,hairColor);
+  if(hair==='long')     s += r(4,3,8,3,hairColor)+r(4,5,2,2,hairColor)+r(10,5,2,2,hairColor);
+  if(hair==='dandy')    s += r(4,3,8,3,hairColor)+r(5,5,6,1,hairColor);
+  if(hair==='twin')     s += r(4,3,8,3,hairColor)+r(3,4,1,2,hairColor)+r(12,4,1,2,hairColor);
+  if(hair==='ponytail') s += r(4,3,8,3,hairColor)+r(4,5,2,2,hairColor);
+
+  // Face
+  s += r(6,6,1,1,'#2d2424')+r(9,6,1,1,'#2d2424')+r(7,8,2,1,'#c46d68')+r(5,7,1,1,'#f2a79e')+r(10,7,1,1,'#f2a79e');
+
+  // Accessories (9 options)
+  if(acc==='heart')    s += r(11,3,2,2,'#e54f62');
+  if(acc==='hat')      s += r(3,2,10,2,'#446b8c')+r(5,1,6,1,'#446b8c');
+  if(acc==='santa')    s += r(3,2,10,2,'#d93838')+r(4,1,7,1,'#d93838')+r(3,3,10,1,'#fff')+r(12,1,2,2,'#fff');
+  if(acc==='ribbon')   s += r(10,2,3,2,'#f2ba49');
+  if(acc==='scarf')    s += r(4,10,8,2,'#d94f4f')+r(8,12,2,3,'#d94f4f');
+  if(acc==='glasses')  s += r(5,6,2,1,'#222')+r(9,6,2,1,'#222')+r(7,6,2,1,'#444');
+  if(acc==='earmuff')  s += r(3,6,2,2,'#fff')+r(11,6,2,2,'#fff')+r(4,3,8,1,'#ccc');
+  if(acc==='star')     s += r(7,1,2,2,'#ffcf40');
+  return s;
+}
+
+function renderAll(){
+  const me = currentUser();
+  const nick = me ? me.nick : '게스트';
+  const lvTxt = `LV.${state.level} ${levelTitle(state.level)}`;
+
+  document.getElementById('topLevelBadge').textContent = lvTxt;
+  document.getElementById('authArea').innerHTML = me
+    ? `<span class="user-chip">👤 ${esc(me.nick)} <button class="btn btn-light btn-small" style="padding:2px 6px" onclick="logoutUser()">로그아웃</button></span>`
+    : `<button class="btn btn-primary btn-small" onclick="openAuthModal('login')">로그인 / 회원가입</button>`;
+
+  document.getElementById('cyOwnerTitle').textContent = `${nick}님의 미니홈피`;
+  document.getElementById('cyOwnerName').textContent = nick;
+  document.getElementById('cyUrlText').textContent = `http://ongi.zip/${me ? me.id : 'guest'}`;
+  document.getElementById('cyLevelMini').textContent = `LV.${state.level}`;
+  document.getElementById('cntLevel').textContent = `LV.${state.level}`;
+  document.getElementById('cntDiary').textContent = state.diaries.length;
+  document.getElementById('cntFriend').textContent = state.friends.length;
+  document.getElementById('cntProp').textContent = state.props.length;
+  document.getElementById('stLv').textContent = lvTxt;
+  document.getElementById('stVol').textContent = state.volCount + '회';
+  document.getElementById('islCurText').textContent = `현재 LV.${state.level}`;
+
+  const dProg = state.diaryCountSinceLv % 3;
+  document.getElementById('diaryProgShort').textContent = `${dProg}/3`;
+  document.getElementById('diaryProgBadge').textContent = `다음 등급까지 ${dProg}/3개`;
+  document.getElementById('diaryProgBar').style.width = `${(dProg/3)*100}%`;
+
+  document.getElementById('cyBio').textContent = `${nick}님의 미니홈피에\n오신 것을 환영합니다!\n\n작은 봉사와 따뜻한 기록이\n함께 모이는 공간이에요.`;
+  document.getElementById('cyProfileAvatar').innerHTML = buildAvatarSVG(state.avatar);
+  document.getElementById('cyMood').value = state.mood;
+
+  // Friend surf dropdown
+  const surf = document.getElementById('cySurfSelect');
+  surf.innerHTML = `<option value="">★ 일촌 파도타기</option>` + state.friends.map(f=>{
+    const u = state.users.find(x=>x.id===f.userId);
+    return u ? `<option value="${esc(u.nick)}">${esc(u.nick)}네 놀러가기</option>` : '';
+  }).join('');
+
+  renderIsoRoom();
+  renderCustomizer();
+  renderDiaries();
+  renderMembers();
+  renderIslands();
+  renderLogs();
+  renderNews();
+  renderAdminUI();
+}
+
+/* Isometric Room */
+function renderIsoRoom(){
+  document.getElementById('isoPropsLayer').innerHTML = state.props.map(p=>
+    `<div class="iso-prop ${p.big?'big':''}" style="left:${p.x}%;top:${p.y}%" title="${esc(p.name||'소품')} (클릭 시 제거)" onclick="removeProp(event,${p.id})">${p.icon}</div>`
+  ).join('');
+
+  const me = currentUser();
+  let html = `
+    <div class="iso-actor" style="left:${state.myPos.x}%;top:${state.myPos.y}%" onclick="event.stopPropagation();selectCyTab('char')">
+      <div class="iso-bubble">${esc(state.myBubble)}</div>
+      <svg width="36" height="48" viewBox="0 0 16 22" style="image-rendering:pixelated">${buildAvatarSVG(state.avatar)}</svg>
+      <div class="iso-name">${esc(me?me.nick:'나')}</div>
+    </div>`;
+
+  state.friends.filter(f=>f.invited).forEach(f=>{
+    const u = state.users.find(x=>x.id===f.userId);
+    if(!u) return;
+    html += `
+      <div class="iso-actor" style="left:${f.x}%;top:${f.y}%" onclick="event.stopPropagation();showToast('${esc(u.nick)}: ${esc(f.bubble)}')">
+        <div class="iso-bubble">${esc(f.bubble)}</div>
+        <svg width="32" height="43" viewBox="0 0 16 22" style="image-rendering:pixelated">${buildAvatarSVG(u)}</svg>
+        <div class="iso-name">${esc(u.nick)}</div>
+      </div>`;
+  });
+  document.getElementById('isoActorsLayer').innerHTML = html;
+}
+function moveMyActorByClick(e){
+  const rect = e.currentTarget.getBoundingClientRect();
+  const x = Math.max(8, Math.min(92, ((e.clientX - rect.left) / rect.width) * 100));
+  const y = Math.max(24, Math.min(92, ((e.clientY - rect.top) / rect.height) * 100));
+  state.myPos = { x: Math.round(x), y: Math.round(y) };
+  save(); renderIsoRoom();
+}
+document.addEventListener('keydown', e=>{
+  if(!document.getElementById('page-minihome').classList.contains('active')) return;
+  if(!document.getElementById('cy-pane-home').classList.contains('active')) return;
+  if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) return;
+  const step = 4;
+  if(e.key==='ArrowLeft'||e.key==='a') state.myPos.x = Math.max(8, state.myPos.x - step);
+  else if(e.key==='ArrowRight'||e.key==='d') state.myPos.x = Math.min(92, state.myPos.x + step);
+  else if(e.key==='ArrowUp'||e.key==='w') state.myPos.y = Math.max(24, state.myPos.y - step);
+  else if(e.key==='ArrowDown'||e.key==='s') state.myPos.y = Math.min(92, state.myPos.y + step);
+  else return;
+  e.preventDefault(); save(); renderIsoRoom();
+});
+function sendIsoChat(e){
+  e.preventDefault();
+  const inp = document.getElementById('isoChatInput');
+  const txt = inp.value.trim(); if(!txt) return;
+  state.myBubble = txt; inp.value = '';
+  save(); renderIsoRoom();
+}
+function removeProp(e,id){
+  e.stopPropagation();
+  state.props = state.props.filter(p=>p.id!==id);
+  save(); renderAll(); showToast('오브젝트를 치웠어요.');
+}
+function clearProps(){ state.props = []; save(); renderAll(); showToast('모든 오브젝트를 비웠어요.'); }
+
+/* Extended Customizer */
+function renderCustomizer(){
+  const genders = [['female','여성'],['male','남성'],['unisex','중성/자유']];
+  const skins = [['#fae6d4','밝은 톤'],['#f2c7a5','피치 톤'],['#e2ad85','내추럴'],['#c98c63','태닝 톤'],['#a66e49','딥 톤']];
+  const hairs = [['short','단발'],['wave','웨이브'],['long','긴 생머리'],['dandy','댄디 숏컷'],['twin','양갈래'],['ponytail','포니테일']];
+  const hColors = [['#3a2d2d','다크초코'],['#6e4332','밤색'],['#b87c52','캐러멜'],['#252936','블랙네이비'],['#d1a45c','골드브라운']];
+  const outfits = [
+    ['#b83e3e','레드 코트',1],['#c89d6c','베이지 더플코트',1],['#33445c','네이비 롱패딩',1],
+    ['#f0ece6','아이보리 니트',1],['#7ca67b','봉사 조끼',1],['#e07a73','살구 맨투맨',1],
+    ['#5a82b0','연탄 패딩',3],['#e0ab43','온기 스페셜 코트',5]
+  ];
+  const bottoms = [
+    ['#3a5678','pants','청바지'],['#2e3440','pants','검정 슬랙스'],['#8c7a6b','pants','면바지'],
+    ['#c48a8a','skirt','플리츠 치마'],['#455a64','skirt','체크 치마'],['#d4c4b5','skirt','롱스커트']
+  ];
+  const accs = [
+    ['none','없음'],['santa','산타모자'],['scarf','목도리'],['hat','털모자'],
+    ['earmuff','귀마개'],['glasses','안경'],['heart','하트핀'],['ribbon','리본'],['star','별머리띠']
+  ];
+
+  const av = state.avatar;
+  document.getElementById('optGender').innerHTML = genders.map(([id,nm])=>`<button class="btn ${av.gender===id?'btn-primary':'btn-light'} btn-small" onclick="setAv('gender','${id}')">${nm}</button>`).join('');
+  document.getElementById('optSkin').innerHTML = skins.map(([c,nm])=>`<button class="btn ${av.skin===c?'btn-primary':'btn-light'} btn-small" onclick="setAv('skin','${c}')"><span class="color-dot" style="background:${c}"></span>${nm}</button>`).join('');
+  document.getElementById('optHair').innerHTML = hairs.map(([id,nm])=>`<button class="btn ${av.hair===id?'btn-primary':'btn-light'} btn-small" onclick="setAv('hair','${id}')">${nm}</button>`).join('');
+  document.getElementById('optHairColor').innerHTML = hColors.map(([c,nm])=>`<button class="btn ${av.hairColor===c?'btn-primary':'btn-light'} btn-small" onclick="setAv('hairColor','${c}')"><span class="color-dot" style="background:${c}"></span>${nm}</button>`).join('');
+  document.getElementById('optOutfit').innerHTML = outfits.map(([c,nm,req])=>{
+    const locked = state.level < req;
+    return `<button class="btn ${av.outfit===c?'btn-primary':'btn-light'} btn-small" ${locked?'disabled style="opacity:.45"':`onclick="setAv('outfit','${c}')"`}><span class="color-dot" style="background:${c}"></span>${locked?'🔒 ':''}${nm}</button>`;
+  }).join('');
+  document.getElementById('optBottom').innerHTML = bottoms.map(([c,t,nm])=>
+    `<button class="btn ${(av.bottom===c && av.bottomType===t)?'btn-primary':'btn-light'} btn-small" onclick="setBottom('${c}','${t}')"><span class="color-dot" style="background:${c}"></span>${nm}</button>`
+  ).join('');
+  document.getElementById('optAcc').innerHTML = accs.map(([id,nm])=>`<button class="btn ${av.acc===id?'btn-primary':'btn-light'} btn-small" onclick="setAv('acc','${id}')">${nm}</button>`).join('');
+
+  // Large & Small Decor Palettes
+  const bigItems = [
+    ['🎄','대형 트리'],['🎹','그랜드 피아노'],['🔥','벽난로'],['🍽️','원목 4인 식탁'],
+    ['📚','통유리 책장'],['⛺','캠핑 텐트'],['⛱️','해변 파라솔']
+  ];
+  const smallItems = [['🎂','케이크'],['🪴','화분'],['🧸','곰인형'],['🐕','강아지'],['🕯️','캔들'],['🎁','선물상자'],['☕','커피']];
+  document.getElementById('bigDecorPalette').innerHTML = bigItems.map(([ic,nm])=>`<button class="btn btn-soft btn-small" onclick="addProp('${ic}','${nm}',true)">${ic} ${nm}</button>`).join('');
+  document.getElementById('smallDecorPalette').innerHTML = smallItems.map(([ic,nm])=>`<button class="btn btn-light btn-small" onclick="addProp('${ic}','${nm}',false)">${ic} ${nm}</button>`).join('');
+}
+function setAv(k,v){ state.avatar[k]=v; save(); renderAll(); showToast('캐릭터에 적용했어요!'); }
+function setBottom(c,t){ state.avatar.bottom=c; state.avatar.bottomType=t; save(); renderAll(); showToast('하의를 변경했어요!'); }
+function addProp(icon, name, big){
+  const x = Math.round(16 + Math.random()*62);
+  const y = Math.round(38 + Math.random()*44);
+  state.props.push({ id: Date.now(), icon, name, big, x, y });
+  save(); renderAll(); selectCyTab('home'); showToast(`${name}을(를) 미니룸에 배치했어요!`);
+}
+
+/* Diaries (3 entries = +1 level) */
+function renderDiaries(){
+  document.getElementById('diaryList').innerHTML = state.diaries.map(d=>`
+    <div class="cy-diary-item">
+      <div style="display:flex;justify-content:space-between;font-size:11.5px"><b>${esc(d.title)}</b><span style="color:#888">${esc(d.date)}</span></div>
+      <div style="font-size:11.5px;color:#555;margin-top:3px">${esc(d.body)}</div>
+      ${d.photo ? `<img class="cy-diary-img" src="${d.photo}">` : ''}
+    </div>`).join('');
+}
+document.getElementById('diaryForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const title = document.getElementById('diaryTitle').value.trim();
+  const body = document.getElementById('diaryBody').value.trim();
+  const file = document.getElementById('diaryPhoto').files[0];
+  const push = (photo)=>{
+    state.diaries.unshift({ title, body, date: '12월 18일', photo });
+    state.diaryCountSinceLv += 1;
+    if(state.diaryCountSinceLv >= 3){
+      state.diaryCountSinceLv = 0;
+      state.level += 1;
+      state.logs.unshift({ text: `봉사 일기 3개 달성 (+1등급!): ${title}`, date: '12월 18일' });
+      showToast('일기 3개 작성 완료! 등급이 +1 올랐어요 🎉');
+    } else {
+      showToast(`일기 저장! (다음 등급까지 ${state.diaryCountSinceLv}/3개)`);
+    }
+    save(); e.target.reset(); renderAll();
+  };
+  if(file){ const r = new FileReader(); r.onload=()=>push(r.result); r.readAsDataURL(file); }
+  else push('');
+});
+
+/* Member List & Friend Requests / Invites */
+function renderMembers(){
+  const me = currentUser();
+  const q = (document.getElementById('memberSearch').value || '').trim().toLowerCase();
+  document.getElementById('friendAuthHint').textContent = me ? `로그인: ${me.nick}` : '일촌 신청은 로그인 필요';
+
+  const list = state.users.filter(u => u.id !== state.currentUserId && u.nick.toLowerCase().includes(q));
+  document.getElementById('memberList').innerHTML = list.length ? list.map(u=>{
+    const f = state.friends.find(x=>x.userId===u.id);
+    return `
+      <div class="cy-card" style="display:flex;align-items:center;gap:10px">
+        <svg width="28" height="36" viewBox="0 0 16 22" style="image-rendering:pixelated;flex-shrink:0">${buildAvatarSVG(u)}</svg>
+        <div style="flex:1;min-width:0">
+          <b>${esc(u.nick)}</b> <span style="color:#888;font-size:10px">@${esc(u.id)}</span>
+          <div style="font-size:10.5px;color:#666">${esc(u.intro)}</div>
+        </div>
+        ${!f
+          ? `<button class="btn btn-primary btn-small" onclick="requestFriend('${u.id}')">일촌 신청</button>`
+          : `<button class="btn ${f.invited?'btn-soft':'btn-green'} btn-small" onclick="toggleInviteUser('${u.id}')">${f.invited?'내보내기':'미니룸 초대'}</button>`
+        }
+      </div>`;
+  }).join('') : '<div class="cy-card" style="text-align:center;color:#888">검색된 가입자가 없습니다.</div>';
+}
+function requestFriend(userId){
+  if(!currentUser()){ openAuthModal('login'); showToast('일촌 신청을 하려면 먼저 로그인해 주세요.'); return; }
+  const u = state.users.find(x=>x.id===userId); if(!u) return;
+  state.friends.push({ userId, invited:true, x:Math.round(25+Math.random()*50), y:Math.round(48+Math.random()*30), bubble:'반가워요!' });
+  save(); renderAll(); showToast(`${u.nick}님과 일촌이 되어 미니룸에 초대했어요!`);
+}
+function toggleInviteUser(userId){
+  const f = state.friends.find(x=>x.userId===userId); if(!f) return;
+  f.invited = !f.invited; save(); renderAll();
+  showToast(f.invited ? '일촌을 미니룸에 초대했어요!' : '미니룸 초대를 해제했어요.');
+}
+function surfFriend(nm){
+  if(!nm) return;
+  showToast(`${nm}님의 미니홈피로 파도타기! (체험)`);
+  document.getElementById('cySurfSelect').value = '';
+}
+
+/* Islands */
+const islands = [
+  { lv:1, name:'온기 씨앗섬', emoji:'🌱' },{ lv:2, name:'나눔 모래섬', emoji:'🏖️' },
+  { lv:4, name:'햇살 언덕섬', emoji:'🌻' },{ lv:6, name:'눈꽃 온기섬', emoji:'❄️' },
+  { lv:8, name:'별빛 숲섬', emoji:'🌲' },{ lv:10, name:'무지개 희망섬', emoji:'🌈' }
+];
+function renderIslands(){
+  let cur = 0; islands.forEach((is,idx)=>{ if(state.level>=is.lv) cur=idx; });
+  document.getElementById('islandGrid').innerHTML = islands.map((is,idx)=>{
+    const unlocked = state.level >= is.lv;
+    return `<div class="island-node ${unlocked?'unlocked':''} ${idx===cur?'current':''}">
+      <span class="isl-emoji">${unlocked?is.emoji:'🔒'}</span><b>${is.name}</b><br><span style="color:#666;font-size:10px">LV.${is.lv} 해금</span>
+    </div>`;
+  }).join('');
+}
+
+/* Volunteer Logs & Actions */
+function renderLogs(){
+  document.getElementById('stLogList').innerHTML = state.logs.slice(0,6).map(l=>`<div style="font-size:11px;color:#555">· ${esc(l.text)} <span style="color:#999">(${l.date})</span></div>`).join('');
+}
+function completeVolunteer(label){
+  state.volCount += 1; state.level += 2;
+  state.logs.unshift({ text: `실제 봉사 참여 (+2등급): ${label}`, date: '12월 18일' });
+  save(); renderAll(); showToast(`${label} 완료! 등급이 +2 상승했어요 🎉`);
+}
+
+/* Seoul Map Data */
+const mapData = [
+  { name:'성북구 정릉동', need:'주거환경 개선 · 도시락 나눔', trans:'4호선 길음역 3번 출구 → 버스 1164 (약 18분)', org:'성북구자원봉사센터' },
+  { name:'노원구 상계동', need:'겨울철 연탄 나눔 · 방한 키트', trans:'4호선 당고개역 4번 출구 도보 12분', org:'노원구자원봉사센터' },
+  { name:'은평구 응암동', need:'어르신 말벗 · 생활 지원', trans:'6호선 응암역 2번 출구 도보 9분', org:'은평구자원봉사센터' },
+  { name:'종로구 돈의동', need:'쪽방촌 무료 급식 · 방한 물품', trans:'1·3·5호선 종로3가역 6번 출구 도보 6분', org:'종로구자원봉사센터' },
+  { name:'강남구 구룡마을', need:'주거 안전 점검 · 연탄 지원', trans:'수인분당선 구룡역 2번 출구 → 버스 10분', org:'강남구자원봉사센터' },
+  { name:'영등포 쪽방촌', need:'동행 돌봄 · 의류/식료품 나눔', trans:'1호선 영등포역 3번 출구 도보 8분', org:'영등포구자원봉사센터' }
+];
+function showMapDetail(idx){
+  const d = mapData[idx];
+  document.querySelectorAll('.map-pin').forEach((b,i)=>b.classList.toggle('active', i===idx));
+  document.getElementById('mapDetailBox').innerHTML = `
+    <span class="tag" style="align-self:flex-start">${d.org}</span>
+    <h4 style="margin:4px 0 0;font-size:18px">${d.name}</h4>
+    <p style="margin:0;font-size:12.5px;color:#666"><b>필요 지원:</b> ${d.need}</p>
+    <p style="margin:0;font-size:12.5px;color:#666"><b>교통 안내:</b> ${d.trans}</p>
+    <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn btn-primary btn-small" target="_blank" href="https://map.kakao.com/?q=${encodeURIComponent('서울 '+d.name)}">카카오맵 길찾기 ↗</a>
+      <button class="btn btn-green btn-small" onclick="completeVolunteer('${d.name} 봉사')">참여 인증 (+2등급)</button>
+    </div>`;
+}
+document.querySelectorAll('.map-pin').forEach(b=>b.addEventListener('click',()=>showMapDetail(Number(b.dataset.idx))));
+showMapDetail(0);
+
+document.getElementById('statusOrgList').innerHTML = [
+  ['서울시자원봉사센터 · 겨울나기 키트', 74, '370 / 500상자'],
+  ['노원구 · 연탄 나눔 캠페인', 62, '3,100 / 5,000장'],
+  ['성북구 · 주거환경 집수리 봉사', 85, '17 / 20가구']
+].map(([nm,pct,txt])=>`
+  <div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800"><span>${nm}</span><span style="color:#c95f67">${pct}%</span></div>
+    <div class="progress"><i style="width:${pct}%"></i></div>
+    <div style="font-size:11px;color:#888">${txt}</div>
+  </div>`).join('');
+
+/* Admin Login & News Upload */
+function renderAdminUI(){
+  document.getElementById('adminLoginBox').style.display = state.admin ? 'none' : 'block';
+  document.getElementById('adminUploadBox').style.display = state.admin ? 'block' : 'none';
+  document.getElementById('adminStatusTag').textContent = state.admin ? '관리자 모드 활성' : '일반 열람 모드';
+}
+document.getElementById('adminLoginForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  if(document.getElementById('adminId').value.trim()==='admin' && document.getElementById('adminPw').value.trim()==='1234'){
+    state.admin = true; save(); renderAdminUI(); showToast('관리자 로그인 성공!');
+  } else { showToast('아이디 또는 비밀번호가 일치하지 않습니다. (admin / 1234)'); }
+});
+function logoutAdmin(){ state.admin = false; save(); renderAdminUI(); showToast('로그아웃 되었습니다.'); }
+function renderNews(){
+  document.getElementById('newsList').innerHTML = state.news.map(n=>`
+    <article class="news-card">
+      ${n.image ? `<img src="${n.image}" alt="">` : ''}
+      <div class="news-card-body">
+        <span class="tag" style="align-self:flex-start">${esc(n.type)}</span>
+        <h4>${esc(n.title)}</h4>
+        <p>${esc(n.content)}</p>
+        ${n.link ? `<a style="font-size:11.5px;font-weight:800;color:#2e6b92" href="${esc(n.link)}" target="_blank">링크/동영상 보기 ↗</a>` : ''}
+      </div>
+    </article>`).join('');
+}
+document.getElementById('newsForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const type = document.getElementById('newsType').value;
+  const title = document.getElementById('newsTitle').value.trim();
+  const content = document.getElementById('newsContent').value.trim();
+  const link = document.getElementById('newsLink').value.trim();
+  const file = document.getElementById('newsFile').files[0];
+  const add = (image)=>{
+    state.news.unshift({ type, title, content, link, image });
+    state.level += 1;
+    state.logs.unshift({ text: `소식/인터뷰 게시 (+1등급): ${title}`, date: '12월 18일' });
+    save(); e.target.reset(); renderAll(); showToast('소식을 게시했어요! (+1등급)');
+  };
+  if(file){ const r = new FileReader(); r.onload=()=>add(r.result); r.readAsDataURL(file); }
+  else add('');
+});
+
+document.getElementById('cyMood').addEventListener('change', e=>{ state.mood = e.target.value; save(); });
+document.getElementById('authModal').addEventListener('click', e=>{ if(e.target.id==='authModal') closeAuthModal(); });
+renderAll();
+</script>
+<script>
+const KAKAO_REST_API_KEY = "814cc0989f97ba35975b082a89c1cee3";
+
+function stripHtml(str) {
+  const div = document.createElement("div");
+  div.innerHTML = str || "";
+  return div.textContent || div.innerText || "";
+}
+
+function formatCafeDate(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
+}
+
+async function searchDaumCafe(query, sort = "recency") {
+  const statusEl = document.getElementById("cafeStatus");
+  const listEl = document.getElementById("cafeResults");
+  if (!statusEl || !listEl) return;
+
+  statusEl.textContent = `"${query}" 관련 다음 카페 글을 불러오는 중...`;
+  listEl.innerHTML = "";
+
+  try {
+    const url = `https://dapi.kakao.com/v2/search/cafe?query=${encodeURIComponent(query)}&sort=${sort}&size=12`;
+    const res = await fetch(url, {
+      headers: {
+        Authorization: `KakaoAK ${KAKAO_REST_API_KEY}`
+      }
+    });
+
+    if (!res.ok) {
+      throw new Error(`API 오류 (${res.status})`);
+    }
+
+    const data = await res.json();
+    const docs = data.documents || [];
+
+    if (docs.length === 0) {
+      statusEl.textContent = `"${query}"에 대한 공개 카페글이 없습니다. 다른 키워드로 검색해 보세요.`;
+      return;
+    }
+
+    statusEl.textContent = `"${query}" 검색 결과 ${docs.length}건 (전체 ${data.meta.total_count.toLocaleString()}건 중)`;
+
+    listEl.innerHTML = docs.map(item => {
+      const title = stripHtml(item.title);
+      const contents = stripHtml(item.contents);
+      const cafename = stripHtml(item.cafename);
+      const date = formatCafeDate(item.datetime);
+      const thumb = item.thumbnail
+        ? `<img class="cafe-thumb" src="${item.thumbnail}" alt="" onerror="this.outerHTML='<div class=cafe-thumb>☕</div>'">`
+        : `<div class="cafe-thumb">☕</div>`;
+
+      return `
+        <a class="cafe-card" href="${item.url}" target="_blank" rel="noopener noreferrer">
+          ${thumb}
+          <div class="cafe-body">
+            <div class="cafe-meta">
+              <span class="cafe-name">${cafename}</span>
+              <span>${date}</span>
+            </div>
+            <h4 class="cafe-title">${title}</h4>
+            <p class="cafe-desc">${contents}</p>
+            <div style="margin-top:4px">
+              <span class="btn btn-soft btn-small">카페 원문 보기 ↗</span>
+            </div>
+          </div>
+        </a>
+      `;
+    }).join("");
+  } catch (err) {
+    console.error(err);
+    statusEl.textContent = `검색에 실패했습니다 (${err.message}). 인터넷 연결이나 API 키 상태를 확인해 주세요.`;
+  }
+}
+
+function quickCafeSearch(keyword) {
+  const input = document.getElementById("cafeQuery");
+  const sort = document.getElementById
